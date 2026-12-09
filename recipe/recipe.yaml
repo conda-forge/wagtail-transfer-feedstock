@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: wagtail-transfer
+  version: "0.11"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/w/wagtail-transfer/wagtail_transfer-${{ version }}.tar.gz
+  sha256: 02aea3460e0c536e9fc2159fb44f6e8562b9c5f5488496df74040c2b18cdd67a
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - django
+    - django-modelcluster
+    - django-taggit
+    - django-treebeard
+    - djangorestframework
+    - requests
+    - python >=${{ python_min }}
+    - wagtail >=5.2
+
+tests:
+  - python:
+      imports:
+        - wagtail_transfer
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+about:
+  summary: Content transfer for Wagtail
+  license: BSD-3-Clause
+  license_file: LICENSE
+  homepage: https://github.com/wagtail/wagtail-transfer
+
+extra:
+  recipe-maintainers:
+    - rxm7706
